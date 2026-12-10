@@ -1,0 +1,63 @@
+# ==============================================================================
+# MEAT CONNOISSEUR NIGERIA (https://www.meatconnoisseur.com.ng/)
+# Canonical Redirects, Caching & Security Headers for Apache / cPanel
+# ==============================================================================
+
+AddDefaultCharset UTF-8
+DirectoryIndex index.html
+
+# 1. CANONICAL HTTPS + WWW CONSOLIDATION & DUPLICATE URL REDIRECTS
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Force HTTPS and canonical www.meatconnoisseur.com.ng domain
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} ^meatconnoisseur\.com\.ng$ [NC]
+  RewriteRule ^(.*)$ https://www.meatconnoisseur.com.ng/$1 [R=301,L]
+
+  # Redirect duplicate /index.html to root /
+  RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+  RewriteRule ^index\.html$ https://www.meatconnoisseur.com.ng/ [R=301,L]
+
+  # Consolidate legacy indexed paths (/contact/, /collection/)
+  RewriteRule ^contact/?$ /contact.html [R=301,L]
+  RewriteRule ^collection/?$ /products.html [R=301,L]
+</IfModule>
+
+# 2. GZIP COMPRESSION
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json application/xml image/svg+xml
+</IfModule>
+
+# 3. BROWSER CACHING
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 month"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType application/json "access plus 0 seconds"
+  ExpiresByType application/xml "access plus 1 hour"
+  ExpiresByType text/xml "access plus 1 hour"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 year"
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+</IfModule>
+
+# 4. SECURITY HEADERS & DIRECTORY PROTECTION
+Options -Indexes
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set X-XSS-Protection "1; mode=block"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Protect hidden files and backup artifacts from public access
+<FilesMatch "^\.(?!htaccess)">
+  Require all denied
+</FilesMatch>
+
+ErrorDocument 404 /index.html

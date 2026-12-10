@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Management Catalogue &amp; Price Schedule Manager | Meat Connoisseur Nigeria</title>
+  <link rel="icon" type="image/png" href="../assets/images/logo.png">
+  <style>
+    :root { --crimson:#8a1317; --gold:#b3822a; --ink:#14171c; --muted:#64748b; --bg:#f8f6f2; --border:#e2ddd2; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background:var(--bg); color:var(--ink); padding:1.5rem; }
+    .wrap { max-width:1280px; margin:0 auto; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; background:#13171f; color:#fff; padding:1.25rem 1.5rem; border-radius:10px; margin-bottom:1.25rem; border-bottom:3px solid var(--gold); }
+    .topbar h1 { font-size:1.25rem; }
+    .topbar p { font-size:0.82rem; color:#cbd5e1; margin-top:0.2rem; }
+    .btn { padding:0.6rem 1rem; border-radius:6px; border:none; font-weight:700; font-size:0.84rem; cursor:pointer; }
+    .btn-primary { background:var(--crimson); color:#fff; }
+    .btn-gold { background:var(--gold); color:#fff; }
+    .btn-outline { background:#fff; color:var(--ink); border:1px solid var(--border); }
+    .notice { background:#fffbeb; border-left:4px solid #d97706; padding:0.9rem 1.1rem; border-radius:6px; font-size:0.85rem; margin-bottom:1.25rem; line-height:1.5; }
+    .card { background:#fff; border:1px solid var(--border); border-radius:10px; overflow:hidden; box-shadow:0 2px 10px rgba(0,0,0,0.04); }
+    .table-scroll { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-size:0.84rem; }
+    th, td { padding:0.65rem 0.75rem; border-bottom:1px solid var(--border); text-align:left; vertical-align:middle; }
+    th { background:#f6f2e9; font-size:0.74rem; text-transform:uppercase; letter-spacing:0.04em; color:#334155; }
+    input, select { padding:0.35rem 0.45rem; border:1px solid #cbd5e1; border-radius:4px; font-size:0.82rem; }
+    .flag-badge { display:inline-block; margin-top:0.25rem; background:#fef2f2; color:#991b1b; border:1px solid #fecaca; font-size:0.72rem; padding:0.2rem 0.45rem; border-radius:4px; }
+    .toolbar { display:flex; gap:0.75rem; flex-wrap:wrap; align-items:center; justify-content:space-between; padding:1rem 1.25rem; border-bottom:1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div>
+        <h1>Meat Connoisseur Nigeria &mdash; Internal Catalogue &amp; Small-Order Price Manager</h1>
+        <p>Manage official 5kg&ndash;49.9kg public prices, availability, and specifications without editing code. Wholesale (50kg+) pricing stays strictly offline/WhatsApp-negotiated.</p>
+      </div>
+      <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+        <button type="button" class="btn btn-gold" id="export-js-btn">Download Updated products-data.js</button>
+        <button type="button" class="btn btn-outline" id="export-json-btn">Export Price Audit JSON</button>
+      </div>
+    </div>
+
+    <div class="notice" id="conflict-banner">
+      <strong>Price Reconciliation Review:</strong> Checking catalogue for flagged rate conflicts...
+    </div>
+
+    <div class="card">
+      <div class="toolbar">
+        <div style="display:flex; gap:0.6rem; align-items:center; flex-wrap:wrap;">
+          <label for="admin-cat-filter" style="font-size:0.82rem; font-weight:700;">Category:</label>
+          <select id="admin-cat-filter">
+            <option value="all">All Categories (36)</option>
+            <option value="beef">Beef</option>
+            <option value="goat">Goat</option>
+            <option value="lamb">Lamb</option>
+            <option value="specialty">Specialty &amp; Offal</option>
+          </select>
+          <input type="text" id="admin-search" placeholder="Filter by product name..." style="min-width:220px;">
+        </div>
+        <span style="font-size:0.78rem; color:var(--muted);">Protect this <code>/admin/</code> directory in cPanel using Directory Privacy (.htpasswd).</span>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Product Name</th>
+              <th>Category</th>
+              <th>Small-Order Price (₦)</th>
+              <th>Unit</th>
+              <th>50kg+ Mode</th>
+              <th>Availability</th>
+              <th>Featured</th>
+              <th>Chef Cut</th>
+            </tr>
+          </thead>
+          <tbody id="admin-products-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/products-data.js"></script>
+  <script>
+    const editableProducts = JSON.parse(JSON.stringify(window.MeatConnoisseurData.PRODUCTS_DATA));
+
+    function updateConflictBanner() {
+      const flagged = editableProducts.filter(p => p.priceAuditFlag);
+      const el = document.getElementById('conflict-banner');
+      if (!flagged.length) {
+        el.innerHTML = '<strong>All Prices Cleared:</strong> No pending price reconciliation flags.';
+      } else {
+        el.innerHTML = `<strong>Management Price Reconciliation Required (${flagged.length} item):</strong> ` +
+          flagged.map(p => `<br>&bull; <strong>${p.name}</strong> (Current: ${p.priceText}): ${p.priceAuditFlag}`).join('');
+      }
+    }
+
+    function renderTable() {
+      const cat = document.getElementById('admin-cat-filter').value;
+      const q = document.getElementById('admin-search').value.toLowerCase().trim();
+      const tbody = document.getElementById('admin-products-tbody');
+
+      const filtered = editableProducts.filter(p => {
+        if (cat !== 'all' && p.category !== cat) return false;
+        if (q && !p.name.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      tbody.innerHTML = filtered.map(p => {
+        const idx = editableProducts.findIndex(x => x.id === p.id);
+        return `
+          <tr>
+            <td>
+              <input type="text" value="${p.name.replace(/"/g, '&quot;')}" data-idx="${idx}" data-field="name" style="width:210px; font-weight:600;">
+              ${p.priceAuditFlag ? `<div class="flag-badge">${p.priceAuditFlag}</div>` : ''}
+            </td>
+            <td>${p.categoryLabel}</td>
+            <td>
+              <input type="number" value="${p.price === null ? '' : p.price}" placeholder="Quote on Request" data-idx="${idx}" data-field="price" style="width:120px;">
+            </td>
+            <td>${p.pricingUnitType === 'quote' ? 'Quote' : p.unit}</td>
+            <td><span style="font-size:0.75rem; font-weight:700; color:#78350f;">WhatsApp Quote</span></td>
+            <td>
+              <select data-idx="${idx}" data-field="availability">
+                <option value="Available" ${p.availability === 'Available' ? 'selected' : ''}>Available</option>
+                <option value="Available on Order" ${p.availability === 'Available on Order' ? 'selected' : ''}>Available on Order</option>
+                <option value="Sourced on Request" ${p.availability === 'Sourced on Request' ? 'selected' : ''}>Sourced on Request</option>
+                <option value="Temporarily Out of Stock" ${p.availability === 'Temporarily Out of Stock' ? 'selected' : ''}>Temporarily Out of Stock</option>
+              </select>
+            </td>
+            <td><input type="checkbox" ${p.featured ? 'checked' : ''} data-idx="${idx}" data-field="featured"></td>
+            <td><input type="checkbox" ${p.chefRecommended ? 'checked' : ''} data-idx="${idx}" data-field="chefRecommended"></td>
+          </tr>
+        `;
+      }).join('');
+
+      tbody.querySelectorAll('[data-idx]').forEach(el => {
+        el.addEventListener('change', () => {
+          const idx = Number(el.dataset.idx);
+          const field = el.dataset.field;
+          const item = editableProducts[idx];
+          if (field === 'price') {
+            const val = el.value.trim();
+            if (!val) {
+              item.price = null;
+              item.isPriceApproved = false;
+              item.pricingUnitType = 'quote';
+              item.priceText = 'Quote on Request';
+            } else {
+              item.price = Number(val);
+              item.isPriceApproved = true;
+              if (item.pricingUnitType === 'quote') item.pricingUnitType = 'kg';
+              const u = item.unit || '/kg';
+              item.priceText = '₦' + item.price.toLocaleString('en-NG') + u;
+            }
+          } else if (el.type === 'checkbox') {
+            item[field] = el.checked;
+          } else {
+            item[field] = el.value;
+          }
+          updateConflictBanner();
+        });
+      });
+    }
+
+    document.getElementById('admin-cat-filter').addEventListener('change', renderTable);
+    document.getElementById('admin-search').addEventListener('input', renderTable);
+
+    document.getElementById('export-json-btn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify({ updatedAt: new Date().toISOString(), products: editableProducts }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'meat-connoisseur-price-audit.json';
+      a.click();
+    });
+
+    document.getElementById('export-js-btn').addEventListener('click', () => {
+      const out = `/* Updated via Meat Connoisseur Catalogue Manager on ${new Date().toISOString()} */\n` +
+        `const COMPANY_INFO = ${JSON.stringify(window.MeatConnoisseurData.COMPANY_INFO, null, 2)};\n\n` +
+        `const PRODUCTS_DATA = ${JSON.stringify(editableProducts, null, 2)};\n\n` +
+        `const FAQ_DATA = ${JSON.stringify(window.MeatConnoisseurData.FAQ_DATA, null, 2)};\n\n` +
+        `// Retain helper functions from existing assets/js/products-data.js below this line when replacing.`;
+      const blob = new Blob([out], { type: 'application/javascript' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'products-data-export.js';
+      a.click();
+    });
+
+    updateConflictBanner();
+    renderTable();
+  </script>
+</body>
+</html>
