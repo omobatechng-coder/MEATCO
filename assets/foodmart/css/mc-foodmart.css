@@ -1,678 +1,203 @@
 /* ==========================================================================
-   MEAT CONNOISSEUR NIGERIA x FOODMART DESIGN SYSTEM
-   Complete Visual Overhaul based on FoodMart v1.0.0 (Bootstrap 5 + Swiper 9)
-   Brand Identity: Deep Burgundy (#8a1317), Metallic Gold (#b3822a / #FFC43F),
-   Crisp White / Warm Cream (#fcfaf7), Charcoal (#1c1f26), WhatsApp (#25d366).
-   Official Circular MC Logo: assets/images/logo.png (1:1 aspect, unaltered).
+   MEAT CONNOISSEUR NIGERIA — 100% FAITHFUL FOODMART v1.0.0 EXTENSION CSS
+   Preserves FoodMart's EXACT colors (#FFC43F, #E6F3FB, #EEF5E4, #F9EBE7,
+   #FFF9EB, #F8F8F8, #222222, #747474, #a3be4c), EXACT fonts (Nunito,
+   Open Sans, Garamond), EXACT buttons, and EXACT hover/preloader effects.
+   Only adds minimal layout styling for Meat Connoisseur product photos,
+   official circular logo, and the WhatsApp Order Builder drawer.
    ========================================================================== */
 
-:root {
-  --mc-crimson: #8a1317;
-  --mc-crimson-dark: #6d0e12;
-  --mc-crimson-soft: #fdf2f2;
-  --mc-gold: #b3822a;
-  --mc-gold-bright: #FFC43F;
-  --mc-gold-soft: #FFF9EB;
-  --mc-cream: #fcfaf7;
-  --mc-charcoal: #1c1f26;
-  --mc-whatsapp: #25d366;
-  --mc-whatsapp-dark: #1ea853;
-  --accent-color: #b3822a;
-  --dark-color: #1c1f26;
-  --body-font: "Open Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --heading-font: "Nunito", -apple-system, BlinkMacSystemFont, sans-serif;
-}
-
-body {
-  font-family: var(--body-font);
-  color: #4b5563;
-  background-color: #ffffff;
-  letter-spacing: 0.01em;
+html, body {
   overflow-x: hidden;
-  --bs-primary: #8a1317;
-  --bs-primary-rgb: 138, 19, 23;
-  --bs-secondary: #4b5563;
-  --bs-secondary-rgb: 75, 85, 99;
-  --bs-success: #15803d;
-  --bs-success-rgb: 21, 128, 61;
-  --bs-link-color: #1c1f26;
-  --bs-link-hover-color: #8a1317;
-  --bs-body-line-height: 1.65;
 }
 
-.btn-link,
-.btn-link.text-decoration-none {
-  color: #1c1f26 !important;
-  font-weight: 800;
-}
-
-.btn-link:hover {
-  color: var(--mc-crimson) !important;
-}
-
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--heading-font);
-  color: var(--mc-charcoal);
-  font-weight: 800;
-}
-
-.container-fluid {
-  max-width: 1520px;
-  padding-left: clamp(1rem, 2.5vw, 2.5rem);
-  padding-right: clamp(1rem, 2.5vw, 2.5rem);
-}
-
-/* ==================== TOP UTILITY BAR ==================== */
-.mc-top-strip {
-  background: var(--mc-charcoal);
-  color: #e5e7eb;
-  font-size: 0.78rem;
-  padding: 0.45rem 0;
-  border-bottom: 2px solid var(--mc-gold);
-}
-
-.mc-top-strip a {
-  color: #f5cf7b;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.mc-top-strip a:hover {
-  text-decoration: underline;
-}
-
-.mc-top-badge {
-  display: inline-block;
-  background: var(--mc-crimson);
-  color: #ffffff;
-  font-size: 0.68rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  padding: 0.15rem 0.55rem;
-  border-radius: 4px;
-  margin-right: 0.5rem;
-}
-
-/* ==================== FOODMART HEADER ==================== */
-header.mc-fm-header {
-  background: #ffffff;
-  position: relative;
-  z-index: 1020;
-}
-
-.mc-brand-wrap {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  text-decoration: none;
-  color: var(--mc-charcoal);
-}
-
+/* Official Circular MC Logo (Exact supplied assets/images/logo.png, 1:1) */
 .brand-logo-img,
 .footer-logo-img {
   border-radius: 50%;
   object-fit: contain;
   aspect-ratio: 1 / 1;
   background: #000000;
-  border: 2px solid rgba(179, 130, 42, 0.75);
+  border: 2px solid #FFC43F;
   flex-shrink: 0;
 }
 
-.mc-brand-title {
-  font-family: var(--heading-font);
-  font-weight: 900;
-  font-size: 1.15rem;
-  letter-spacing: 0.03em;
-  line-height: 1.1;
-  color: var(--mc-charcoal);
-  display: block;
+.mc-logo-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: var(--dark-color);
 }
 
-.mc-brand-sub {
-  font-size: 0.68rem;
+.mc-logo-text-main {
+  font-family: var(--heading-font);
+  font-weight: 700;
+  font-size: 1.15rem;
+  line-height: 1.15;
+  color: #222222;
+  display: block;
+  letter-spacing: 0.02em;
+}
+
+.mc-logo-text-sub {
+  font-family: var(--body-font);
+  font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--mc-crimson);
+  color: #747474;
   display: block;
-  margin-top: 2px;
 }
 
-/* Search Bar (FoodMart Signature Pill) */
-.mc-search-bar {
-  background: #f5f5f5;
-  border: 1.5px solid #ece8df;
-  border-radius: 14px;
-  padding: 0.35rem 0.75rem;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.mc-search-bar:focus-within {
-  border-color: var(--mc-gold);
-  box-shadow: 0 0 0 3px rgba(179, 130, 42, 0.14);
-  background: #ffffff;
-}
-
-.mc-search-bar .form-select,
-.mc-search-bar .form-control {
-  box-shadow: none !important;
-  font-size: 0.9rem;
-}
-
-.mc-search-submit-btn {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  background: var(--mc-crimson);
-  color: #ffffff;
-  border: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.2s ease;
-}
-
-.mc-search-submit-btn:hover {
-  background: var(--mc-crimson-dark);
-  color: #ffffff;
-}
-
-/* Header Right Action Controls */
-.mc-icon-circle {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: #f5f5f5;
-  color: var(--mc-charcoal);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none;
-  border: 1px solid #ece8df;
-  transition: all 0.2s ease;
-  position: relative;
-}
-
-.mc-icon-circle:hover {
-  background: var(--mc-gold-soft);
-  border-color: var(--mc-gold);
-  color: var(--mc-crimson);
-}
-
-.mc-icon-circle.is-wa {
-  background: rgba(37, 211, 102, 0.14);
-  color: #128c7e;
-  border-color: rgba(37, 211, 102, 0.35);
-}
-
-.mc-icon-circle.is-wa:hover {
-  background: #25d366;
-  color: #ffffff;
-}
-
-.mc-order-trigger-btn {
-  background: var(--mc-cream);
-  border: 1.5px solid #e5dccb;
-  border-radius: 12px;
-  padding: 0.45rem 0.95rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  text-align: left;
-  transition: all 0.2s ease;
-}
-
-.mc-order-trigger-btn:hover {
-  border-color: var(--mc-crimson);
-  box-shadow: 0 4px 14px rgba(138, 19, 23, 0.1);
-}
-
-.mc-order-weight-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 40px;
-  padding: 0.2rem 0.55rem;
-  border-radius: 999px;
-  background: var(--mc-charcoal);
-  color: #ffffff;
-  font-size: 0.74rem;
-  font-weight: 800;
-}
-
-.mc-order-weight-badge.is-warn,
-.mc-fab-badge.is-warn { background: #d97706; color: #ffffff; }
-.mc-order-weight-badge.is-ready,
-.mc-fab-badge.is-ready { background: #15803d; color: #ffffff; }
-.mc-order-weight-badge.is-wholesale,
-.mc-fab-badge.is-wholesale { background: var(--mc-gold); color: #ffffff; }
-
-/* Header Nav Row */
-.mc-nav-row .nav-link {
+/* Header nav link polish */
+header .main-menu .nav-link {
+  font-family: var(--heading-font);
   font-weight: 700;
-  font-size: 0.92rem;
-  color: #374151;
-  padding: 0.45rem 0.65rem;
-  border-radius: 8px;
-  transition: color 0.18s ease, background 0.18s ease;
+  color: #222222;
+  white-space: nowrap;
 }
 
-.mc-nav-row .nav-link:hover,
-.mc-nav-row .nav-link.active {
-  color: var(--mc-crimson);
-  background: var(--mc-crimson-soft);
+header .main-menu .nav-link:hover,
+header .main-menu .nav-link.active {
+  color: #f7a422;
 }
 
-.mc-dept-select {
+header .filter-categories {
+  font-family: var(--heading-font);
   font-weight: 700;
-  font-size: 0.9rem;
-  color: var(--mc-charcoal);
-  background-color: var(--mc-gold-soft);
-  border: 1px solid #f0dfb7 !important;
-  border-radius: 10px;
-  padding: 0.45rem 2rem 0.45rem 0.9rem;
+  color: #222222;
+  background: transparent;
   cursor: pointer;
 }
 
-/* ==================== BUTTON OVERRIDES ==================== */
-.btn-mc-primary {
-  background-color: var(--mc-crimson);
-  border-color: var(--mc-crimson);
-  color: #ffffff;
-  font-weight: 700;
+header .search-bar .form-select:focus,
+header .search-bar .form-control:focus {
+  box-shadow: none;
 }
 
-.btn-mc-primary:hover {
-  background-color: var(--mc-crimson-dark);
-  border-color: var(--mc-crimson-dark);
-  color: #ffffff;
+header .support-box h5,
+header .support-box a,
+header .cart .cart-total,
+header .cart .dropdown-toggle {
+  white-space: nowrap;
 }
 
-.btn-mc-gold {
-  background-color: var(--mc-gold);
-  border-color: var(--mc-gold);
-  color: #ffffff;
-  font-weight: 700;
+.banner-ad .banner-content .categories {
+  line-height: 1.2;
 }
 
-.btn-mc-gold:hover {
-  background-color: #976b1f;
-  border-color: #976b1f;
-  color: #ffffff;
+.banner-ad .banner-content a.nav-link {
+  white-space: nowrap;
 }
 
-.btn-mc-whatsapp {
-  background-color: var(--mc-whatsapp);
-  border-color: var(--mc-whatsapp);
-  color: #ffffff;
-  font-weight: 700;
-}
-
-.btn-mc-whatsapp:hover {
-  background-color: var(--mc-whatsapp-dark);
-  border-color: var(--mc-whatsapp-dark);
-  color: #ffffff;
-}
-
-/* ==================== FOODMART HERO BENTO GRID ==================== */
-.mc-hero-section {
-  background-image: url('../images/background-pattern.jpg');
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: center;
-}
-
-.banner-blocks {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  grid-template-rows: repeat(2, minmax(265px, auto));
-  grid-gap: 1.5rem;
-}
-
-.block-1 { grid-area: 1 / 1 / 3 / 8; }
-.block-2 { grid-area: 1 / 8 / 2 / 13; }
-.block-3 { grid-area: 2 / 8 / 3 / 13; }
-
-.banner-ad {
-  border-radius: 18px;
-  overflow: hidden;
+/* Exact FoodMart Block-2 & Block-3 Garamond + tracked micro-label effect */
+.banner-ad .banner-content .mc-kicker-line {
   position: relative;
+  display: inline-block;
+  padding-right: 92px;
+  white-space: nowrap;
 }
 
-.banner-ad.mc-hero-main {
-  background: linear-gradient(135deg, #fdf6e9 0%, #f5ead6 100%);
-  border: 1px solid #eadcc2;
+.banner-ad .banner-content .mc-kicker-line:before {
+  content: '';
+  width: 78px;
+  border-bottom: 1px solid #111;
+  position: absolute;
+  bottom: 10px;
+  right: 0;
 }
 
-.banner-ad.mc-bento-chef {
-  background: linear-gradient(135deg, #eef5e4 0%, #e4efd7 100%);
-  border: 1px solid #d7e6c5;
+.banner-ad .banner-content .mc-kicker-line:after {
+  content: attr(data-tag);
+  font-family: var(--body-font);
+  position: absolute;
+  font-size: 11px;
+  line-height: 15px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #252525;
+  bottom: 14px;
+  right: 0;
 }
 
-.banner-ad.mc-bento-wholesale {
-  background: linear-gradient(135deg, #fceeea 0%, #f8dfda 100%);
-  border: 1px solid #f0ccc4;
-}
-
-.banner-ad .swiper-slide {
-  min-height: 540px;
-  display: flex;
-  align-items: center;
-}
-
-.banner-ad.large .banner-content .categories {
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: 1.55rem;
-  font-weight: 700;
-  color: var(--mc-crimson);
-  text-transform: none;
-}
-
-.banner-ad.large .banner-content .banner-title {
-  font-size: clamp(1.95rem, 3.1vw, 2.95rem);
-  line-height: 1.15;
-  color: var(--mc-charcoal);
-  font-weight: 900;
-}
-
-.mc-hero-photo-frame {
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 18px 36px rgba(28, 31, 38, 0.16);
-  border: 4px solid #ffffff;
-  aspect-ratio: 4 / 3;
-}
-
-.mc-hero-photo-frame img {
+/* Clean product visual frames inside FoodMart Hero & Promo Banners */
+.mc-hero-visual {
   width: 100%;
-  height: 100%;
+  max-width: 340px;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
+  border-radius: 50%;
+  border: 8px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.12);
 }
 
-.mc-bento-thumb {
-  width: 145px;
-  height: 145px;
-  border-radius: 16px;
+.mc-bento-img-wrap {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+
+.mc-bento-circle-img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
   object-fit: cover;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
-  border: 3px solid #ffffff;
+  border: 5px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.1);
+}
+
+.mc-dual-ad-img {
+  width: 165px;
+  height: 165px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 6px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.1);
   flex-shrink: 0;
 }
 
-.mc-bento-kicker {
-  display: inline-block;
-  font-size: 0.72rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--mc-crimson);
-  background: rgba(255, 255, 255, 0.85);
-  padding: 0.2rem 0.6rem;
-  border-radius: 999px;
-  margin-bottom: 0.6rem;
-}
-
-.banner-ad .swiper-pagination {
-  bottom: 18px;
-}
-
-.banner-ad .swiper-pagination .swiper-pagination-bullet {
-  width: 12px;
-  height: 12px;
-  background: rgba(28, 31, 38, 0.25);
-  opacity: 1;
-}
-
-.banner-ad .swiper-pagination .swiper-pagination-bullet-active {
-  background: var(--mc-crimson);
-  width: 28px;
-  border-radius: 999px;
-}
-
-/* ==================== 5-STEP PURCHASE PROGRESSION ==================== */
-.mc-steps-bar {
-  background: var(--mc-charcoal);
-  color: #ffffff;
-  border-radius: 18px;
-  padding: 1.4rem 1.75rem;
-  border-bottom: 3px solid var(--mc-gold);
-}
-
-.mc-step-pill {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
-  padding: 0.85rem;
-  height: 100%;
-}
-
-.mc-step-num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: var(--mc-crimson);
-  color: #ffffff;
-  font-weight: 800;
-  font-size: 0.78rem;
-  margin-bottom: 0.4rem;
-}
-
-/* ==================== CATEGORY CAROUSEL (FOODMART CARDS) ==================== */
+/* Category Carousel Circular Icon Thumbnail */
 .category-carousel .category-item {
-  background: #ffffff;
-  border: 1px solid #f0ece4;
-  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
-  border-radius: 18px;
-  text-align: center;
-  padding: 1.5rem 1rem;
-  margin: 12px 0;
+  height: calc(100% - 40px);
   display: flex;
   flex-direction: column;
   align-items: center;
-  text-decoration: none;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  justify-content: center;
 }
 
-.category-carousel .category-item:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.08);
-  border-color: var(--mc-gold);
-}
-
-.mc-cat-circle-img {
-  width: 84px;
-  height: 84px;
+.mc-cat-thumb {
+  width: 68px;
+  height: 68px;
   border-radius: 50%;
   object-fit: cover;
-  border: 3px solid var(--mc-gold-soft);
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  border: 3px solid #FFF9EB;
 }
 
-.category-carousel .category-item .category-title {
-  font-size: 1rem;
-  font-weight: 800;
-  color: var(--mc-charcoal);
-  margin-top: 0.85rem;
-  margin-bottom: 0.15rem;
+/* Brand / Collections Carousel Image Uniformity */
+.brand-carousel .card {
+  transition: transform 0.3s ease-out, box-shadow 0.3s ease-out;
 }
 
-.category-carousel .category-item .category-count {
-  font-size: 0.78rem;
-  color: #6b7280;
-  font-weight: 600;
+.brand-carousel .card:hover {
+  transform: translate3d(0, -6px, 0);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.08) !important;
 }
 
-/* ==================== FOODMART PRODUCT CARDS ==================== */
+.mc-brand-thumb {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* FoodMart Product Card Refinements (preserving exact FoodMart look) */
 .product-item {
-  position: relative;
-  padding: 14px;
-  background: #ffffff;
-  border: 1px solid #f0ece4;
-  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
-  border-radius: 18px;
-  margin-bottom: 0;
-  height: 100%;
+  height: calc(100% - 30px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-}
-
-.product-item:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.09);
-  border-color: #e4d4b7;
-}
-
-.product-item figure {
-  background: #f9f7f2;
-  border-radius: 14px;
-  overflow: hidden;
-  margin-bottom: 0.85rem;
-  aspect-ratio: 4 / 3;
-  position: relative;
-}
-
-.product-item figure img {
-  width: 100%;
-  height: 100%;
-  max-height: none;
-  object-fit: cover;
-  transition: transform 0.35s ease;
-}
-
-.product-item:hover figure img {
-  transform: scale(1.04);
-}
-
-.mc-card-badge-cat {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  background: rgba(28, 31, 38, 0.84);
-  color: #f5cf7b;
-  font-size: 0.68rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  padding: 0.22rem 0.55rem;
-  border-radius: 6px;
-  z-index: 2;
-}
-
-.mc-card-badge-avail {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  font-size: 0.65rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  padding: 0.2rem 0.5rem;
-  border-radius: 6px;
-  z-index: 2;
-}
-
-.mc-card-badge-avail.in-stock {
-  background: #ecfdf5;
-  color: #065f46;
-  border: 1px solid #a7f3d0;
-}
-
-.mc-card-badge-avail.on-order {
-  background: #fef3c7;
-  color: #92400e;
-  border: 1px solid #fde68a;
-}
-
-.product-item h3 {
-  font-size: 1.02rem;
-  line-height: 1.3;
-  font-weight: 800;
-  color: var(--mc-charcoal);
-  margin-bottom: 0.3rem;
-  text-transform: none;
-}
-
-.product-item h3 a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.product-item h3 a:hover {
-  color: var(--mc-crimson);
-}
-
-.mc-card-meta {
-  font-size: 0.76rem;
-  color: #6b7280;
-  margin-bottom: 0.45rem;
-  line-height: 1.4;
-}
-
-.product-item .price {
-  font-size: 1.25rem;
-  font-weight: 900;
-  color: var(--mc-crimson);
-  line-height: 1.2;
-  margin: 0.45rem 0 0.7rem;
-}
-
-.product-item .price.is-quote {
-  font-size: 1rem;
-  color: var(--mc-gold);
-}
-
-/* FoodMart Signature - qty + Stepper on Product Card */
-.product-item .product-qty {
-  width: 104px;
-  flex-wrap: nowrap;
-  align-items: center;
-}
-
-.product-item .mc-card-qty-input {
-  height: 30px;
-  width: 44px !important;
-  text-align: center;
-  border: 1px solid #e5e7eb;
-  border-radius: 6px !important;
-  font-weight: 700;
-  font-size: 0.84rem;
-  padding: 0 2px;
-  margin: 0 3px;
-}
-
-.product-item .btn-number {
-  width: 28px;
-  height: 28px;
-  border-radius: 7px !important;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 800;
-}
-
-.mc-add-order-link {
-  font-size: 0.82rem;
-  font-weight: 800;
-  color: #ffffff;
-  background: var(--mc-crimson);
-  padding: 0.4rem 0.72rem;
-  border-radius: 8px;
-  border: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  white-space: nowrap;
-  transition: background 0.2s ease;
-}
-
-.mc-add-order-link:hover {
-  background: var(--mc-crimson-dark);
-  color: #ffffff;
 }
 
 .products-carousel .swiper-wrapper {
@@ -683,107 +208,187 @@ header.mc-fm-header {
   height: auto !important;
 }
 
-.mc-card-footer-links {
+.product-item figure {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  margin-bottom: 14px;
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-item figure a {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.product-item figure img.tab-image {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+  border-radius: 12px;
+  transition: transform 0.4s ease;
+}
+
+.product-item:hover figure img.tab-image {
+  transform: scale(1.05);
+}
+
+.product-item .badge.mc-avail-badge {
+  top: 0;
+  left: 0;
+  z-index: 2;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.product-item .btn-wishlist {
+  top: 24px;
+  right: 24px;
+  width: 42px;
+  height: 42px;
+  z-index: 2;
+  color: #222222;
+}
+
+.product-item h3 a {
+  color: #333333;
+  text-decoration: none;
+}
+
+.product-item h3 a:hover {
+  color: #f7a422;
+}
+
+.product-item .product-qty {
+  width: 96px;
+  flex-wrap: nowrap;
+  align-items: center;
+}
+
+.product-item .mc-card-qty-input {
+  height: 26px;
+  width: 38px !important;
+  text-align: center;
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0 2px;
+  font-weight: 700;
+  color: #222222;
+  box-shadow: none !important;
+}
+
+.product-item .mc-add-link {
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: #222222;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  white-space: nowrap;
+  background: none;
+  border: none;
+  padding: 0.25rem 0;
+  transition: color 0.2s ease;
+}
+
+.product-item .mc-add-link:hover {
+  color: #f7a422;
+}
+
+.product-item .mc-card-sublinks {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 0.6rem;
+  margin-top: 0.65rem;
   padding-top: 0.55rem;
-  border-top: 1px solid #f3f0e8;
+  border-top: 1px solid #F2F2F2;
   font-size: 0.78rem;
 }
 
-.mc-card-footer-links a {
+.product-item .mc-card-sublinks a {
   text-decoration: none;
-  font-weight: 800;
-  color: #374151;
+  font-weight: 700;
+  color: #555555;
 }
 
-.mc-card-footer-links a:hover {
-  color: var(--mc-crimson);
+.product-item .mc-card-sublinks a:hover {
+  color: #222222;
 }
 
-.mc-card-footer-links a.text-success {
-  color: #15803d !important;
+.product-item .mc-card-sublinks a.mc-wa-mini {
+  color: #15803d;
 }
 
-.mc-card-footer-links a.text-success:hover {
-  color: #166534 !important;
-}
-
-/* ==================== FOODMART PRODUCT TABS ==================== */
-.product-tabs .nav-tabs {
-  border: none;
-  gap: 0.5rem;
-}
-
-.product-tabs .nav-tabs .nav-link {
-  font-weight: 800;
-  font-size: 0.88rem;
-  color: #4b5563;
-  border: none;
-  border-bottom: 3px solid transparent;
-  padding: 0.5rem 0.9rem;
-}
-
-.product-tabs .nav-tabs .nav-link.active {
-  color: var(--mc-crimson);
-  border-bottom: 3px solid var(--mc-gold-bright);
-  background: transparent;
-}
-
-/* ==================== DUAL PROMO BANNERS & WHOLESALE SPLIT ==================== */
-.mc-promo-card {
-  border-radius: 18px;
-  padding: 2.25rem;
-  position: relative;
+/* FoodMart Zoom Effect on Blog / Cut Guides */
+.zoom-effect {
   overflow: hidden;
-  height: 100%;
+  border-radius: 12px;
+}
+
+.zoom-effect img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.zoom-effect:hover img {
+  transform: scale(1.06);
+}
+
+/* Floating WhatsApp Phone Mockup inside FoodMart .bg-warning section */
+.mc-whatsapp-phone-card {
+  background: #222222;
+  border-radius: 34px;
+  padding: 12px;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.18);
+  max-width: 310px;
+  margin: 0 auto;
+}
+
+.mc-whatsapp-phone-screen {
+  background: #ECE5DD;
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.mc-wa-phone-top {
+  background: #075E54;
+  color: #FFFFFF;
+  padding: 12px 14px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1.25rem;
+  gap: 10px;
 }
 
-.mc-promo-card.tint-rose {
-  background: linear-gradient(135deg, #fceeea 0%, #f9e1db 100%);
-  border: 1px solid #f2cfc6;
+.mc-wa-phone-body {
+  padding: 14px;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: #222222;
 }
 
-.mc-promo-card.tint-sky {
-  background: linear-gradient(135deg, #e6f3fb 0%, #dcecf8 100%);
-  border: 1px solid #c9e2f3;
+.mc-wa-bubble {
+  background: #DCF8C6;
+  border-radius: 12px 12px 2px 12px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
 }
 
-.mc-promo-thumb {
-  width: 170px;
-  height: 170px;
-  border-radius: 16px;
-  object-fit: cover;
-  border: 4px solid #ffffff;
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
-  flex-shrink: 0;
+.mc-wa-bubble.is-reply {
+  background: #FFFFFF;
+  border-radius: 12px 12px 12px 2px;
 }
 
-.mc-wholesale-banner {
-  background-color: #e6f3fb;
-  background-image: url('../images/bg-leaves-img-pattern.png');
-  background-repeat: no-repeat;
-  background-position: left bottom;
-  border-radius: 26px;
-  border: 1px solid #d2e6f5;
-}
-
-.mc-whatsapp-showcase-banner {
-  background-color: #FFF9EB;
-  background-image: url('../images/bg-pattern-2.png');
-  background-repeat: no-repeat;
-  background-position: right center;
-  border-radius: 26px;
-  border: 1px solid #f4e2b8;
-}
-
-/* ==================== INLINE ORDER BAR & OFFCANVAS ORDER BUILDER ==================== */
+/* Inline Order Bar (on Products & Chef Pages) */
 .mc-inline-order-bar {
   display: flex;
   align-items: center;
@@ -791,23 +396,22 @@ header.mc-fm-header {
   flex-wrap: wrap;
   gap: 0.85rem;
   padding: 0.9rem 1.25rem;
-  background: var(--mc-cream);
-  border: 1.5px solid #e5dccb;
-  border-radius: 14px;
+  background: #FFF9EB;
+  border: 1px solid #FFECBE;
+  border-radius: 16px;
   margin-bottom: 1.5rem;
 }
 
-.mc-inline-bar-info { font-size: 0.88rem; color: var(--mc-charcoal); }
-.mc-inline-bar-info.is-warn { color: #92400e; }
+.mc-inline-bar-info { font-size: 0.9rem; color: #222222; }
+.mc-inline-bar-info.is-warn { color: #8a5a00; }
 .mc-inline-bar-info.is-ready { color: #166534; }
-.mc-inline-bar-info.is-wholesale { color: #78350f; }
+.mc-inline-bar-info.is-wholesale { color: #222222; }
 
-/* Slide-Over Order Builder Drawer (FoodMart Offcanvas Style) */
+/* Order Builder Offcanvas Drawer (FoodMart Clean White + #FFC43F Accent) */
 .mc-drawer-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, 0.55);
-  backdrop-filter: blur(2px);
+  background: rgba(34, 34, 34, 0.45);
   z-index: 10500;
   opacity: 0;
   pointer-events: none;
@@ -820,14 +424,14 @@ header.mc-fm-header {
   top: 0;
   right: 0;
   bottom: 0;
-  width: min(460px, 100vw);
-  background: #ffffff;
+  width: min(440px, 100vw);
+  background: #FFFFFF;
   z-index: 10600;
   display: flex;
   flex-direction: column;
   transform: translateX(100%);
   transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: -10px 0 36px rgba(0, 0, 0, 0.22);
+  box-shadow: -8px 0 32px rgba(0, 0, 0, 0.14);
 }
 .mc-order-drawer.is-open { transform: translateX(0); }
 
@@ -836,62 +440,64 @@ header.mc-fm-header {
   align-items: center;
   justify-content: space-between;
   padding: 1.15rem 1.35rem;
-  background: var(--mc-charcoal);
-  color: #ffffff;
-  border-bottom: 3px solid var(--mc-gold-bright);
+  background: #FFFFFF;
+  border-bottom: 2px solid #FFC43F;
 }
-.mc-drawer-eyebrow { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mc-gold-bright); display: block; }
-.mc-drawer-title { font-size: 1.2rem; color: #ffffff; margin: 0.1rem 0 0; }
-.mc-drawer-close { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,0.14); color: #fff; border: none; font-size: 1.4rem; line-height: 1; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.mc-drawer-eyebrow { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #f7a422; display: block; }
+.mc-drawer-title { font-size: 1.25rem; color: #222222; margin: 0.1rem 0 0; }
+.mc-drawer-close { width: 34px; height: 34px; border-radius: 50%; background: #F1F1F1; color: #222222; border: none; font-size: 1.35rem; line-height: 1; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.mc-drawer-close:hover { background: #FFC43F; }
 
-.mc-order-progression { background: #FFF9EB; border-bottom: 1px solid #f0e2c0; padding: 0.5rem 1rem; font-size: 0.72rem; font-weight: 700; color: #5c4314; text-align: center; }
+.mc-order-progression { background: #FFF9EB; border-bottom: 1px solid #F7F7F7; padding: 0.45rem 1rem; font-size: 0.72rem; font-weight: 700; color: #555555; text-align: center; }
 
-.mc-threshold-banner { padding: 0.9rem 1.25rem; font-size: 0.82rem; line-height: 1.45; border-bottom: 1px solid #eef0f4; }
-.mc-threshold-banner strong { display: block; margin-bottom: 0.15rem; font-size: 0.85rem; }
-.mc-threshold-banner.is-empty { background: #f8fafc; color: #334155; }
-.mc-threshold-banner.is-warn { background: #fffbeb; color: #92400e; border-left: 4px solid #d97706; }
-.mc-threshold-banner.is-ready { background: #ecfdf5; color: #065f46; border-left: 4px solid #059669; }
-.mc-threshold-banner.is-wholesale { background: #fef9ec; color: #78350f; border-left: 4px solid #b3822a; }
-.mc-progress-track { margin-top: 0.5rem; height: 7px; border-radius: 999px; background: rgba(146, 64, 14, 0.18); overflow: hidden; }
-.mc-progress-fill { height: 100%; background: #d97706; transition: width 0.25s ease; }
+.mc-threshold-banner { padding: 0.85rem 1.25rem; font-size: 0.84rem; line-height: 1.45; border-bottom: 1px solid #F2F2F2; }
+.mc-threshold-banner strong { display: block; margin-bottom: 0.15rem; font-size: 0.88rem; color: #222222; }
+.mc-threshold-banner.is-empty { background: #F8F8F8; color: #555555; }
+.mc-threshold-banner.is-warn { background: #FFEADA; color: #7c3d12; border-left: 4px solid #FFC43F; }
+.mc-threshold-banner.is-ready { background: #EEF5E4; color: #166534; border-left: 4px solid #a3be4c; }
+.mc-threshold-banner.is-wholesale { background: #E6F3FB; color: #1e3a5f; border-left: 4px solid #FFC43F; }
+.mc-progress-track { margin-top: 0.5rem; height: 7px; border-radius: 999px; background: rgba(34, 34, 34, 0.12); overflow: hidden; }
+.mc-progress-fill { height: 100%; background: #FFC43F; transition: width 0.25s ease; }
 
 .mc-order-drawer-body { flex: 1; overflow-y: auto; padding: 1.1rem 1.25rem; }
 .mc-empty-order-state { text-align: center; padding: 2.5rem 1rem; }
-.mc-order-items-toolbar { display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; margin-bottom: 0.75rem; padding-bottom: 0.5rem; border-bottom: 1px solid #ece8df; }
-.mc-clear-all-btn { font-size: 0.78rem; font-weight: 700; color: var(--mc-crimson); background: none; border: none; text-decoration: underline; cursor: pointer; }
+.mc-order-items-toolbar { display: flex; justify-content: space-between; align-items: center; font-size: 0.84rem; margin-bottom: 0.75rem; padding-bottom: 0.5rem; border-bottom: 1px solid #F2F2F2; }
+.mc-clear-all-btn { font-size: 0.78rem; font-weight: 700; color: #747474; background: none; border: none; text-decoration: underline; cursor: pointer; }
+.mc-clear-all-btn:hover { color: #222222; }
 
-.mc-order-item-row { border: 1px solid #ece8df; border-radius: 12px; padding: 0.8rem; margin-bottom: 0.7rem; background: #fcfaf7; }
-.mc-order-item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.55rem; }
-.mc-order-item-name { font-weight: 800; font-size: 0.9rem; color: var(--mc-charcoal); }
-.mc-order-item-price { font-size: 0.78rem; color: var(--mc-crimson); font-weight: 700; }
-.mc-item-remove-btn { width: 26px; height: 26px; border-radius: 50%; background: #fee2e2; color: #991b1b; border: none; font-size: 1.1rem; line-height: 1; cursor: pointer; flex-shrink: 0; }
+.mc-order-item-row { border: 1px solid #F0F0F0; border-radius: 14px; padding: 0.85rem; margin-bottom: 0.75rem; background: #FAFAFA; }
+.mc-order-item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.5rem; }
+.mc-order-item-name { font-weight: 700; font-size: 0.92rem; color: #222222; }
+.mc-order-item-price { font-size: 0.82rem; color: #747474; font-weight: 700; }
+.mc-item-remove-btn { width: 26px; height: 26px; border-radius: 50%; background: #FFEADA; color: #222222; border: none; font-size: 1.1rem; line-height: 1; cursor: pointer; flex-shrink: 0; }
 .mc-order-item-controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
-.mc-qty-stepper { display: inline-flex; align-items: center; border: 1px solid #d6ccba; border-radius: 8px; background: #fff; overflow: hidden; }
-.mc-step-btn { width: 30px; height: 30px; font-weight: 800; background: #f6f2e9; border: none; cursor: pointer; }
-.mc-qty-input { width: 56px; border: none; text-align: center; font-weight: 700; font-size: 0.85rem; }
-.mc-qty-unit { font-size: 0.74rem; color: #6b7280; padding-right: 0.45rem; }
+.mc-qty-stepper { display: inline-flex; align-items: center; border: 1px solid #E2E2E2; border-radius: 8px; background: #FFFFFF; overflow: hidden; }
+.mc-step-btn { width: 28px; height: 28px; font-weight: 700; background: #F8F8F8; border: none; cursor: pointer; color: #222222; }
+.mc-step-btn:hover { background: #FFC43F; }
+.mc-qty-input { width: 52px; border: none; text-align: center; font-weight: 700; font-size: 0.86rem; color: #222222; }
+.mc-qty-unit { font-size: 0.74rem; color: #747474; padding-right: 0.45rem; }
 .mc-quick-add-chips { display: flex; gap: 0.3rem; }
-.mc-chip-btn { padding: 0.22rem 0.5rem; font-size: 0.72rem; font-weight: 700; border-radius: 6px; background: #fff; border: 1px solid #d6ccba; cursor: pointer; }
-.mc-chip-btn:hover { border-color: var(--mc-crimson); color: var(--mc-crimson); }
+.mc-chip-btn { padding: 0.2rem 0.5rem; font-size: 0.74rem; font-weight: 700; border-radius: 6px; background: #FFFFFF; border: 1px solid #E2E2E2; cursor: pointer; color: #222222; }
+.mc-chip-btn:hover { background: #FFF9EB; border-color: #FFC43F; }
 
-.mc-order-customer-fields { margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid #ece8df; }
-.mc-customer-fields-heading { font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--mc-charcoal); margin-bottom: 0.7rem; }
+.mc-order-customer-fields { margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid #F2F2F2; }
+.mc-customer-fields-heading { font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #222222; margin-bottom: 0.7rem; }
 .mc-field-group { margin-bottom: 0.65rem; }
-.mc-field-group label { display: block; font-size: 0.76rem; font-weight: 700; color: #374151; margin-bottom: 0.2rem; }
-.mc-field-group input, .mc-field-group textarea { width: 100%; padding: 0.5rem 0.7rem; border: 1.5px solid #d6ccba; border-radius: 8px; font-size: 0.86rem; }
+.mc-field-group label { display: block; font-size: 0.78rem; font-weight: 700; color: #222222; margin-bottom: 0.2rem; }
+.mc-field-group input, .mc-field-group textarea { width: 100%; padding: 0.5rem 0.75rem; border: 1px solid #E2E2E2; border-radius: 10px; font-size: 0.88rem; color: #222222; }
 
-.mc-order-drawer-footer { padding: 1rem 1.25rem 1.2rem; background: #f9f7f2; border-top: 1px solid #e5dccb; }
-.mc-summary-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.86rem; margin-bottom: 0.45rem; }
-.mc-summary-subtotal strong { font-size: 1.05rem; color: var(--mc-crimson); }
-.mc-summary-wholesale strong { color: var(--mc-gold); }
-.mc-btn-disabled { opacity: 0.55; cursor: not-allowed; background: #64748b !important; border-color: #64748b !important; color: #fff !important; }
-.mc-footer-note { font-size: 0.74rem; color: #6b7280; margin-top: 0.55rem; text-align: center; line-height: 1.4; }
+.mc-order-drawer-footer { padding: 1rem 1.25rem 1.25rem; background: #FAFAFA; border-top: 1px solid #EFEFEF; }
+.mc-summary-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; margin-bottom: 0.45rem; color: #222222; }
+.mc-summary-subtotal strong { font-size: 1.1rem; color: #222222; }
+.mc-summary-wholesale strong { color: #222222; }
+.mc-btn-disabled { opacity: 0.55; cursor: not-allowed; background: #d3d7dd !important; border-color: #d3d7dd !important; color: #555555 !important; }
+.mc-footer-note { font-size: 0.74rem; color: #747474; margin-top: 0.55rem; text-align: center; line-height: 1.4; }
 
-/* ==================== FLOATING ACTION BAR & TOAST ==================== */
+/* Floating Action Bar (FoodMart Clean Pills) */
 .mc-floating-bar {
   position: fixed;
-  right: 1.1rem;
-  bottom: 1.1rem;
+  right: 1.25rem;
+  bottom: 1.25rem;
   z-index: 1035;
   display: flex;
   align-items: center;
@@ -904,172 +510,102 @@ header.mc-fm-header {
   align-items: center;
   gap: 0.45rem;
   height: 46px;
-  padding: 0 1rem;
+  padding: 0 1.05rem;
   border-radius: 999px;
-  font-size: 0.84rem;
-  font-weight: 800;
+  font-family: var(--heading-font);
+  font-size: 0.86rem;
+  font-weight: 700;
   white-space: nowrap;
   text-decoration: none;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
-  transition: transform 0.2s ease;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.16);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .mc-fab-order {
-  background: var(--mc-charcoal);
-  color: #ffffff;
-  border: 1.5px solid rgba(255, 196, 63, 0.75);
+  background: #222222;
+  color: #FFFFFF;
+  border: 2px solid #FFC43F;
 }
 
 .mc-fab-badge {
   padding: 0.14rem 0.5rem;
   border-radius: 999px;
-  background: var(--mc-crimson);
-  color: #ffffff;
+  background: #FFC43F;
+  color: #222222;
   font-size: 0.74rem;
-  font-weight: 800;
+  font-weight: 700;
 }
 
+.mc-fab-badge.is-warn { background: #FFC43F; color: #222222; }
+.mc-fab-badge.is-ready { background: #a3be4c; color: #FFFFFF; }
+.mc-fab-badge.is-wholesale { background: #FFC43F; color: #222222; }
+
 .mc-fab-wa {
-  background: var(--mc-whatsapp);
-  color: #ffffff;
+  background: #25D366;
+  color: #FFFFFF;
 }
 
 .mc-fab-order:hover,
 .mc-fab-wa:hover {
   transform: translateY(-2px);
-  color: #ffffff;
+  color: #FFFFFF;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.2);
 }
+
+/* Header Order Badge */
+.mc-order-weight-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: #FFC43F;
+  color: #222222;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.mc-order-weight-badge.is-ready { background: #a3be4c; color: #FFFFFF; }
 
 .toast-notice {
   position: fixed;
   left: 50%;
   bottom: 5rem;
   transform: translateX(-50%) translateY(18px);
-  background: var(--mc-charcoal);
-  color: #ffffff;
+  background: #222222;
+  color: #FFFFFF;
   padding: 0.75rem 1.25rem;
   border-radius: 12px;
-  border-left: 4px solid var(--mc-gold-bright);
-  font-size: 0.85rem;
+  border-left: 4px solid #FFC43F;
+  font-size: 0.86rem;
   font-weight: 600;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
   opacity: 0;
   pointer-events: none;
   z-index: 10800;
   transition: all 0.25s ease;
   max-width: calc(100vw - 2rem);
 }
+.toast-notice.is-show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-.toast-notice.is-show {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
-}
-
-/* ==================== CUT GUIDES / BLOG CARDS & FOOTER ==================== */
-.post-item.card {
-  border-radius: 18px;
-  overflow: hidden;
-  border: 1px solid #f0ece4 !important;
-  transition: transform 0.22s ease, box-shadow 0.22s ease;
-}
-.post-item.card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.08) !important;
-}
-.post-item .image-holder {
-  border-radius: 12px;
-  overflow: hidden;
-  aspect-ratio: 16 / 10;
-}
-.post-item .image-holder img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.mc-tag-pill {
-  background: #FFF9EB;
-  color: var(--mc-charcoal);
-  border: 1px solid #f2e1b6;
-  border-radius: 10px;
-  padding: 0.45rem 0.9rem;
-  font-size: 0.84rem;
-  font-weight: 700;
-  text-decoration: none;
-  display: inline-block;
-  transition: all 0.18s ease;
-}
-.mc-tag-pill:hover {
-  background: var(--mc-crimson);
-  border-color: var(--mc-crimson);
-  color: #ffffff;
-}
-
-.mc-page-hero {
-  background: linear-gradient(135deg, #fcfaf7 0%, #f6efe2 100%);
-  border-bottom: 1px solid #ece4d6;
-  padding: 2.75rem 0;
-}
-
-.mc-info-card {
-  background: #ffffff;
-  border: 1px solid #ece8df;
-  border-radius: 18px;
-  padding: 1.65rem;
-  height: 100%;
-  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.03);
-}
-
-footer.mc-fm-footer {
-  background: #fcfaf7;
-  border-top: 1px solid #ece4d6;
-}
-
-footer.mc-fm-footer .widget-title {
-  font-size: 1rem;
-  font-weight: 800;
-  color: var(--mc-charcoal);
-  margin-bottom: 0.9rem;
-}
-
-footer.mc-fm-footer .nav-link {
-  padding: 0.25rem 0;
-  font-size: 0.88rem;
-  color: #4b5563;
-}
-
-footer.mc-fm-footer .nav-link:hover {
-  color: var(--mc-crimson);
-}
-
+/* Footer bottom clearance so floating buttons never overlap copyright */
 #footer-bottom {
-  background: #ffffff;
-  border-top: 1px solid #ece8df;
-  padding: 1.25rem 0 4.5rem;
-  font-size: 0.84rem;
-  color: #4b5563;
+  padding-bottom: 4.5rem;
 }
 
-/* ==================== RESPONSIVE REFINEMENTS (360px - 1920px) ==================== */
+/* Responsive refinements */
 @media screen and (max-width: 1140px) {
-  .banner-blocks {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto auto auto;
-  }
-  .block-1 { grid-area: auto; }
-  .block-2 { grid-area: auto; }
-  .block-3 { grid-area: auto; }
   .banner-ad .swiper-slide { min-height: auto; }
+  .banner-ad.large .banner-content .banner-title { font-size: 38px; }
 }
 
 @media screen and (max-width: 767px) {
-  .mc-brand-title { font-size: 0.95rem; }
-  .mc-brand-sub { font-size: 0.6rem; }
-  .brand-logo-img { width: 42px; height: 42px; }
-  .mc-promo-card { flex-direction: column; align-items: flex-start; padding: 1.5rem; }
-  .mc-promo-thumb { width: 100%; height: 180px; }
-  .mc-bento-thumb { width: 100px; height: 100px; }
+  .mc-hero-visual { max-width: 240px; margin: 1.5rem auto 0; display: block; }
+  .mc-bento-circle-img { width: 110px; height: 110px; }
+  .mc-dual-ad-img { width: 120px; height: 120px; }
+  .mc-logo-text-main { font-size: 0.98rem; }
+  .mc-logo-text-sub { font-size: 0.62rem; }
+  .brand-logo-img { width: 44px; height: 44px; }
   .mc-floating-bar { left: 0.65rem; right: 0.65rem; bottom: 0.65rem; justify-content: space-between; }
-  .mc-fab-order, .mc-fab-wa { flex: 1; justify-content: center; height: 44px; padding: 0 0.65rem; font-size: 0.8rem; }
-  #footer-bottom { padding-bottom: 5.25rem; }
+  .mc-fab-order, .mc-fab-wa { flex: 1; justify-content: center; height: 44px; padding: 0 0.65rem; font-size: 0.82rem; }
+  #footer-bottom { padding-bottom: 5.5rem; }
 }
