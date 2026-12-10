@@ -164,7 +164,7 @@ test('Payment', 'Zero payment gateway / checkout / card fields across all public
   ];
   const filesToCheck = [
     ...PUBLIC_HTML_FILES.map(f => path.join(ROOT, f)),
-    path.join(ROOT, 'assets/js/main.js'),
+    path.join(ROOT, 'assets/js/foodmart-app.js'),
     path.join(ROOT, 'assets/js/order-builder.js'),
     path.join(ROOT, 'assets/js/products-data.js')
   ];
@@ -241,12 +241,13 @@ test('Website', 'Every local href and src across all public HTML pages resolves 
   }
 });
 
-test('Website', 'All public HTML pages have canonical www.meatconnoisseur.com.ng tags and load order-builder.js', () => {
+test('Website', 'All public HTML pages have canonical www.meatconnoisseur.com.ng tags and load FoodMart + Order Builder assets', () => {
   for (const fn of PUBLIC_HTML_FILES) {
     const html = fs.readFileSync(path.join(ROOT, fn), 'utf8');
     assert.ok(html.includes('rel="canonical" href="https://www.meatconnoisseur.com.ng/'), `${fn} missing canonical tag`);
     assert.ok(html.includes('assets/js/order-builder.js'), `${fn} missing order-builder.js`);
-    assert.ok(html.includes('assets/css/upgrade.css'), `${fn} missing upgrade.css`);
+    assert.ok(html.includes('assets/js/foodmart-app.js'), `${fn} missing foodmart-app.js`);
+    assert.ok(html.includes('assets/foodmart/css/mc-foodmart.css'), `${fn} missing mc-foodmart.css`);
   }
 });
 

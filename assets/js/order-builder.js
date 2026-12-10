@@ -413,6 +413,13 @@
       el.classList.toggle('is-ready', evalRes.mode === 'small_order');
       el.classList.toggle('is-warn', evalRes.mode === 'below_minimum');
     });
+    const summaryEl = document.getElementById('mc-header-order-summary');
+    if (summaryEl) {
+      if (evalRes.mode === 'empty') summaryEl.textContent = '0kg (5kg min)';
+      else if (evalRes.mode === 'below_minimum') summaryEl.textContent = `${evalRes.totalKg}kg (+${evalRes.remainingToMinKg}kg)`;
+      else if (evalRes.mode === 'small_order') summaryEl.textContent = `${evalRes.totalKg}kg • ₦${evalRes.indicativeSubtotal.toLocaleString('en-NG')}`;
+      else summaryEl.textContent = `${evalRes.totalKg}kg • Wholesale`;
+    }
   }
 
   function renderInlineSummaryBar(evalRes) {
@@ -423,28 +430,28 @@
         <div class="mc-inline-bar-info">
           <strong>WhatsApp Order Builder:</strong> Minimum combined order is <strong>5kg</strong> (official prices for 5kg–49.9kg; wholesale quotation for 50kg+).
         </div>
-        <button type="button" class="btn btn-outline-dark btn-sm" id="mc-inline-open-btn">Open Order List (0kg)</button>
+        <button type="button" class="btn btn-outline-dark btn-sm rounded-3" id="mc-inline-open-btn">Open Order List (0kg)</button>
       `;
     } else if (evalRes.mode === 'below_minimum') {
       bar.innerHTML = `
         <div class="mc-inline-bar-info is-warn">
           <strong>${evalRes.totalKg}kg selected:</strong> Our minimum order is 5kg. Add <strong>${evalRes.remainingToMinKg}kg</strong> more to send your WhatsApp order.
         </div>
-        <button type="button" class="btn btn-gold btn-sm" id="mc-inline-open-btn">Review List (${evalRes.totalKg}kg)</button>
+        <button type="button" class="btn btn-mc-gold btn-sm rounded-3" id="mc-inline-open-btn">Review List (${evalRes.totalKg}kg)</button>
       `;
     } else if (evalRes.mode === 'small_order') {
       bar.innerHTML = `
         <div class="mc-inline-bar-info is-ready">
           <strong>Small Order Ready (${evalRes.totalKg}kg):</strong> Indicative subtotal <strong>₦${evalRes.indicativeSubtotal.toLocaleString('en-NG')}</strong> (official price list).
         </div>
-        <button type="button" class="btn btn-whatsapp btn-sm" id="mc-inline-open-btn">Review &amp; Send on WhatsApp &rarr;</button>
+        <button type="button" class="btn btn-mc-whatsapp btn-sm rounded-3" id="mc-inline-open-btn">Review &amp; Send on WhatsApp &rarr;</button>
       `;
     } else {
       bar.innerHTML = `
         <div class="mc-inline-bar-info is-wholesale">
           <strong>Wholesale Quotation Mode (${evalRes.totalKg}kg):</strong> 50kg+ orders receive negotiated commercial pricing on WhatsApp.
         </div>
-        <button type="button" class="btn btn-gold btn-sm" id="mc-inline-open-btn">Request Wholesale Quote &rarr;</button>
+        <button type="button" class="btn btn-mc-gold btn-sm rounded-3" id="mc-inline-open-btn">Request Wholesale Quote &rarr;</button>
       `;
     }
     const openBtn = document.getElementById('mc-inline-open-btn');
@@ -458,7 +465,7 @@
 
     if (evalRes.mode === 'empty') {
       footerEl.innerHTML = `
-        <a href="products.html" class="btn btn-primary btn-block">Browse Meat Cuts &rarr;</a>
+        <a href="products.html" class="btn btn-mc-primary w-100 py-2 rounded-3">Browse Meat Cuts &rarr;</a>
       `;
       return;
     }
@@ -469,7 +476,7 @@
           <span>Combined Weight</span>
           <strong>${evalRes.totalKg}kg / 5kg min</strong>
         </div>
-        <button type="button" class="btn btn-whatsapp btn-block mc-btn-disabled" disabled aria-disabled="true" id="mc-send-wa-btn">
+        <button type="button" class="btn w-100 py-2 rounded-3 mc-btn-disabled" disabled aria-disabled="true" id="mc-send-wa-btn">
           Minimum Order is 5kg (Add ${evalRes.remainingToMinKg}kg)
         </button>
         <p class="mc-footer-note">No online payment required. Final confirmation happens directly on WhatsApp.</p>
@@ -487,7 +494,7 @@
           <span>Indicative Product Subtotal</span>
           <strong>₦${evalRes.indicativeSubtotal.toLocaleString('en-NG')}${evalRes.hasQuoteOnlyItems ? ' + Quoted Items' : ''}</strong>
         </div>
-        <a href="${evalRes.whatsappUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-block" id="mc-send-wa-btn" data-order-mode="small_order">
+        <a href="${evalRes.whatsappUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-mc-whatsapp w-100 py-2 rounded-3" id="mc-send-wa-btn" data-order-mode="small_order">
           Send Order via WhatsApp &rarr;
         </a>
         <p class="mc-footer-note">Availability, preparation, delivery fee, and payment instructions are confirmed by our sales team on WhatsApp.</p>
@@ -502,7 +509,7 @@
           <span>Commercial Pricing</span>
           <strong>Quoted on WhatsApp</strong>
         </div>
-        <a href="${evalRes.whatsappUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-block" id="mc-send-wa-btn" data-order-mode="wholesale">
+        <a href="${evalRes.whatsappUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-mc-gold w-100 py-2 rounded-3" id="mc-send-wa-btn" data-order-mode="wholesale">
           Request Wholesale Quotation on WhatsApp &rarr;
         </a>
         <p class="mc-footer-note">Orders from 50kg upwards are quoted based on product mix, cutting specifications, delivery location, and order frequency.</p>
